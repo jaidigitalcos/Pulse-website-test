@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact and Free Quote Enquiry | Cardiff Plumbing &amp; Heating</title>
+<meta name="description" content="Contact Cardiff Plumbing &amp; Heating for a free quote. Phone, email, opening hours and an enquiry form for boiler, heating and plumbing work in Cardiff.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html">Cardiff Plumbing &amp; Heating<small>Test site</small></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list" id="site-nav"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Contact Cardiff Plumbing &amp; Heating</h1>
+    <p>Send us an enquiry for a free quote. Test contact details only.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap contact-grid">
+    <div class="details">
+      <h2>Our details</h2>
+      <dl>
+        <dt>Business</dt><dd>Cardiff Plumbing &amp; Heating — Test Site</dd>
+        <dt>Phone</dt><dd><a href="tel:02920000000">029 2000 0000</a></dd>
+        <dt>Email</dt><dd><a href="mailto:pulsemusebot@gmail.com">pulsemusebot@gmail.com</a></dd>
+        <dt>Based in</dt><dd>Cardiff, CF10 area</dd>
+        <dt>Opening hours</dt><dd>Weekdays 8am–6pm<br>Saturday 9am–1pm</dd>
+      </dl>
+      <p class="notice" style="margin-top:1.25rem">These are test details for a sandbox site.</p>
+    </div>
+    <div>
+      <h2>Send an enquiry</h2>
+      <form id="enquiry-form" novalidate>
+        <div class="row two">
+          <div class="field"><label for="firstName">First name <span class="req" aria-hidden="true">*</span></label><input id="firstName" name="firstName" type="text" autocomplete="given-name" required aria-describedby="e-first"><div class="err" id="e-first" role="alert">Please enter your first name.</div></div>
+          <div class="field"><label for="lastName">Last name <span class="req" aria-hidden="true">*</span></label><input id="lastName" name="lastName" type="text" autocomplete="family-name" required aria-describedby="e-last"><div class="err" id="e-last" role="alert">Please enter your last name.</div></div>
+        </div>
+        <div class="row two">
+          <div class="field"><label for="email">Email <span class="req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><div class="err" id="e-email" role="alert">Please enter a valid email address.</div></div>
+          <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="e-phone"><div class="err" id="e-phone" role="alert">Please enter a valid phone number, or leave it blank.</div></div>
+        </div>
+        <div class="row two">
+          <div class="field"><label for="postcode">Postcode</label><input id="postcode" name="postcode" type="text" autocomplete="postal-code" aria-describedby="e-post"><div class="err" id="e-post" role="alert">Please enter a valid UK postcode, for example CF10 1AA, or leave it blank.</div></div>
+          <div class="field"><label for="service">Service type <span class="req" aria-hidden="true">*</span></label><select id="service" name="service" required aria-describedby="e-service"><option value="">Please choose…</option><option>Boiler installation</option><option>Boiler service</option><option>Boiler repair</option><option>Central heating</option><option>Plumbing repair</option><option>Bathroom</option><option>Other</option></select><div class="err" id="e-service" role="alert">Please choose a service type.</div></div>
+        </div>
+        <div class="field"><label for="message">Message <span class="req" aria-hidden="true">*</span></label><textarea id="message" name="message" required aria-describedby="e-msg"></textarea><div class="err" id="e-msg" role="alert">Please tell us a little about the job (at least 10 characters).</div></div>
+        <p><small>Fields marked <span class="req">*</span> are required.</small></p>
+        <button class="btn" type="submit">Send enquiry</button>
+      </form>
+
+      <div class="thanks" id="thanks" hidden>
+        <h2>Thanks, we received your enquiry</h2>
+        <p>Your reference is <span class="ref" id="t-ref"></span>.</p>
+        <p id="t-store"></p>
+        <dl class="summary">
+          <dt>Name</dt><dd id="t-name"></dd>
+          <dt>Email</dt><dd id="t-email"></dd>
+          <dt>Phone</dt><dd id="t-phone"></dd>
+          <dt>Postcode</dt><dd id="t-postcode"></dd>
+          <dt>Service</dt><dd id="t-service"></dd>
+          <dt>Message</dt><dd id="t-message"></dd>
+        </dl>
+        <p>This is a test site with no server, so to deliver the enquiry, send it from your email app:</p>
+        <div class="btn-row"><a class="btn" id="t-mailto" href="mailto:pulsemusebot@gmail.com">Email this enquiry to us</a> <button class="btn btn-ghost" id="another" type="button" style="color:var(--navy);border-color:var(--navy)">Send another enquiry</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Cardiff Plumbing &amp; Heating — Test Site</h2>
+        <p>Plumbing, boilers and heating for Cardiff and the surrounding area.</p>
+        <p>This is a sandbox test site. It is not a real business and the prices and contact details are test details only.</p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul><li><a href="index.html">Home</a></li><li><a href="services.html">Plumbing and heating services</a></li><li><a href="contact.html">Contact and enquiries</a></li></ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <p>Phone: <a href="tel:02920000000">029 2000 0000</a></p>
+        <p>Email: <a href="mailto:pulsemusebot@gmail.com">pulsemusebot@gmail.com</a></p>
+        <p>Cardiff, CF10 area</p>
+      </div>
+    </div>
+    <p class="legal">&copy; 2026 Cardiff Plumbing &amp; Heating — Test Site. Test details only.</p>
+  </div>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>

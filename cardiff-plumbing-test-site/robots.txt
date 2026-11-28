@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Placeholder domain - replace with the real domain if this site is ever published.
+Sitemap: https://example.com/sitemap.xml
