@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Placeholder domain example.com: replace with the real domain if this test site is ever published. -->
+<!-- No domain yet: add the site's published address in front of each path once known. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://example.com/index.html</loc></url>
-  <url><loc>https://example.com/services.html</loc></url>
-  <url><loc>https://example.com/contact.html</loc></url>
+  <url><loc>/index.html</loc></url>
+  <url><loc>/services.html</loc></url>
+  <url><loc>/contact.html</loc></url>
 </urlset>

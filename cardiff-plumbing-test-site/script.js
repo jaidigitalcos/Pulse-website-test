@@ -19,16 +19,21 @@
   }
 
   /* ---- Enquiry form (contact.html only) ----
-     HOW THE FORM IS WIRED (test site, no server, no database):
-     1. On submit the fields are validated in the browser (names, valid email,
-        message are required; phone/postcode checked only if filled in).
-     2. A valid enquiry gets a reference like CPH-20260101-ABC1 and is saved to
-        localStorage under the key "cphTestEnquiries" (visible in the thank-you
-        panel on screen).
-     3. The thank-you panel shows the saved details plus an "Email this enquiry"
-        mailto: link addressed to pulsemusebot@gmail.com with the enquiry
-        pre-filled. The visitor's email app sends it - nothing is sent silently.
-     Nothing leaves the browser until the visitor presses that email link. */
+     HOW THE FORM IS WIRED (test site, no server of our own):
+     1. Endpoint: Formspree free plan, https://formspree.io/f/xbgoezvr (the
+        form's action attribute; a public form URL by design).
+     2. Fields are validated in the browser first (names, valid email, service
+        and a message of 10+ characters are required).
+     3. AJAX: a valid form is POSTed with fetch() (Accept: application/json) so
+        the visitor stays on our own thank-you panel and is not redirected to
+        Formspree. Hidden fields: _subject, _replyto (copied from the visitor's
+        email so replies go to them) and the _gotcha spam honeypot.
+     4. On success the thank-you panel says the enquiry was sent, and a copy is
+        saved to localStorage ("cphTestEnquiries") as a backup.
+     5. On failure (network or Formspree error) the panel says it was NOT sent
+        and shows a mailto: fallback to pulsemusebot@gmail.com with the enquiry
+        pre-filled. The localStorage copy is saved only if the visitor uses that
+        mailto button. */
   var form = document.getElementById('enquiry-form');
   if (!form) { return; }
 
@@ -86,8 +91,33 @@
 
   function setText(id, text) { document.getElementById(id).textContent = text; }
 
+  var ENDPOINT = form.getAttribute('action');
+  var heading = thanks.querySelector('h2');
+  var sending = false;
+
+  function show(rec, ok) {
+    heading.textContent = ok ? 'Thanks, we received your enquiry' : 'We could not send your enquiry automatically';
+    setText('t-ref', rec.ref);
+    setText('t-name', rec.firstName + ' ' + rec.lastName);
+    setText('t-email', rec.email);
+    setText('t-phone', rec.phone || 'Not given');
+    setText('t-postcode', rec.postcode || 'Not given');
+    setText('t-service', rec.service);
+    setText('t-message', rec.message);
+    setText('t-status', ok
+      ? 'Your enquiry has been sent to Cardiff Plumbing & Heating (test site). We will reply to the email address you gave. Quote this reference if you get in touch.'
+      : 'Sorry, something went wrong and your enquiry has not been sent yet.');
+    document.getElementById('t-fallback').hidden = ok;
+    form.hidden = true;
+    thanks.hidden = false;
+    thanks.setAttribute('tabindex', '-1');
+    thanks.focus();
+    thanks.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (sending) { return; }
     var firstBad = null;
     Object.keys(rules).forEach(function (n) {
       if (!check(n) && !firstBad) { firstBad = form.elements[n]; }
@@ -106,7 +136,7 @@
       service: f.service.value,
       message: f.message.value.trim()
     };
-    var saved = save(rec);
+    f._replyto.value = rec.email;
 
     var body = 'Test enquiry ' + rec.ref + '\n\n' +
       'Name: ' + rec.firstName + ' ' + rec.lastName + '\n' +
@@ -114,26 +144,19 @@
       'Phone: ' + (rec.phone || 'not given') + '\n' +
       'Postcode: ' + (rec.postcode || 'not given') + '\n' +
       'Service: ' + rec.service + '\n\n' + rec.message;
-    var href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Website enquiry ' + rec.ref + ' - ' + rec.service) +
-      '&body=' + encodeURIComponent(body);
+    var mail = document.getElementById('t-mailto');
+    mail.setAttribute('href', 'mailto:' + TO + '?subject=' +
+      encodeURIComponent('Website enquiry ' + rec.ref + ' - ' + rec.service) +
+      '&body=' + encodeURIComponent(body));
+    mail.onclick = function () { save(rec); };
 
-    setText('t-ref', rec.ref);
-    setText('t-name', rec.firstName + ' ' + rec.lastName);
-    setText('t-email', rec.email);
-    setText('t-phone', rec.phone || 'Not given');
-    setText('t-postcode', rec.postcode || 'Not given');
-    setText('t-service', rec.service);
-    setText('t-message', rec.message);
-    setText('t-store', saved
-      ? 'Saved in this browser (localStorage key "' + STORE + '").'
-      : 'Could not save in this browser (storage blocked) - please use the email button.');
-    document.getElementById('t-mailto').setAttribute('href', href);
+    var btn = form.querySelector('button[type=submit]');
+    sending = true; btn.disabled = true; btn.textContent = 'Sending…';
 
-    form.hidden = true;
-    thanks.hidden = false;
-    thanks.setAttribute('tabindex', '-1');
-    thanks.focus();
-    thanks.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    fetch(ENDPOINT, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } save(rec); show(rec, true); })
+      .catch(function () { show(rec, false); })
+      .then(function () { sending = false; btn.disabled = false; btn.textContent = 'Send enquiry'; });
   });
 
   document.getElementById('another').addEventListener('click', function () {

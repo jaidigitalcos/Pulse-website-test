@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Enquiry form is delivered by Formspree (free plan): 50 submissions a month. If the business outgrows that, the next step is the Personal plan ($15/month, 200 submissions). -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -41,7 +42,10 @@
     </div>
     <div>
       <h2>Send an enquiry</h2>
-      <form id="enquiry-form" novalidate>
+      <form id="enquiry-form" action="https://formspree.io/f/xbgoezvr" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New enquiry — Cardiff Plumbing &amp; Heating (test site)">
+        <input type="hidden" name="_replyto" id="replyto" value="">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <div class="row two">
           <div class="field"><label for="firstName">First name <span class="req" aria-hidden="true">*</span></label><input id="firstName" name="firstName" type="text" autocomplete="given-name" required aria-describedby="e-first"><div class="err" id="e-first" role="alert">Please enter your first name.</div></div>
           <div class="field"><label for="lastName">Last name <span class="req" aria-hidden="true">*</span></label><input id="lastName" name="lastName" type="text" autocomplete="family-name" required aria-describedby="e-last"><div class="err" id="e-last" role="alert">Please enter your last name.</div></div>
@@ -62,7 +66,8 @@
       <div class="thanks" id="thanks" hidden>
         <h2>Thanks, we received your enquiry</h2>
         <p>Your reference is <span class="ref" id="t-ref"></span>.</p>
-        <p id="t-store"></p>
+        <p id="t-status"></p>
+        <p id="t-store" hidden></p>
         <dl class="summary">
           <dt>Name</dt><dd id="t-name"></dd>
           <dt>Email</dt><dd id="t-email"></dd>
@@ -71,8 +76,11 @@
           <dt>Service</dt><dd id="t-service"></dd>
           <dt>Message</dt><dd id="t-message"></dd>
         </dl>
-        <p>This is a test site with no server, so to deliver the enquiry, send it from your email app:</p>
-        <div class="btn-row"><a class="btn" id="t-mailto" href="mailto:pulsemusebot@gmail.com">Email this enquiry to us</a> <button class="btn btn-ghost" id="another" type="button" style="color:var(--navy);border-color:var(--navy)">Send another enquiry</button></div>
+        <div id="t-fallback" hidden>
+          <p>Please send it from your email app instead:</p>
+          <div class="btn-row"><a class="btn" id="t-mailto" href="mailto:pulsemusebot@gmail.com">Email this enquiry to us</a></div>
+        </div>
+        <div class="btn-row"><button class="btn btn-ghost" id="another" type="button" style="color:var(--navy);border-color:var(--navy)">Send another enquiry</button></div>
       </div>
     </div>
   </div>

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Placeholder domain - replace with the real domain if this site is ever published.
-Sitemap: https://example.com/sitemap.xml
+# Add a Sitemap: line with the full address of sitemap.xml once the site has a published domain.
